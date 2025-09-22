@@ -6,8 +6,8 @@ services:
     container_name: janus
     restart: unless-stopped
     ports:
-      - "8188:8188"                         # Janus WebSocket API (ws://.../janus)
-      - "10000-10020:10000-10020/udp"       # WebRTC RTP/RTCP range
+      - "8188:8188"                         
+      - "10000-10020:10000-10020/udp"       
     volumes:
       - ./janus/janus.jcfg:/usr/local/etc/janus/janus.jcfg:ro
       - ./janus/janus.transport.websockets.jcfg:/usr/local/etc/janus/janus.transport.websockets.jcfg:ro

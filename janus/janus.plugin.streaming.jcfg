@@ -1,4 +1,4 @@
-# RTP mountpoint: receive H.264 on UDP/5004 and re-publish via WebRTC
+
 rtp_demo: {
   type = "rtp"
   id = 1
