@@ -14,15 +14,7 @@ services:
       - ./janus/janus.plugin.streaming.jcfg:/usr/local/etc/janus/janus.plugin.streaming.jcfg:ro
     command: ["/usr/local/bin/janus", "-F", "/usr/local/etc/janus"]
 
-  web:
-    image: nginx:alpine
-    container_name: web
-    restart: unless-stopped
-    depends_on: [janus]
-    ports:
-      - "8080:80"
-    volumes:
-      - ./web:/usr/share/nginx/html:ro
+  
 
   streamer:
     image: jrottenberg/ffmpeg:8.0-alpine320
