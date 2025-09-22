@@ -1,0 +1,5 @@
+general: {
+  ws = true
+  ws_port = 8188
+  # Path is /janus; clients must use the "janus-protocol" WebSocket subprotocol.
+}

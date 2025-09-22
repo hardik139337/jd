@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  janus:
+    image: sucwangsr/janus-webrtc-gateway-docker:latest
+    container_name: janus
+    restart: unless-stopped
+    ports:
+      - "8188:8188"                         # Janus WebSocket API (ws://.../janus)
+      - "10000-10020:10000-10020/udp"       # WebRTC RTP/RTCP range
+    volumes:
+      - ./janus/janus.jcfg:/usr/local/etc/janus/janus.jcfg:ro
+      - ./janus/janus.transport.websockets.jcfg:/usr/local/etc/janus/janus.transport.websockets.jcfg:ro
+      - ./janus/janus.plugin.streaming.jcfg:/usr/local/etc/janus/janus.plugin.streaming.jcfg:ro
+    command: ["/usr/local/bin/janus", "-F", "/usr/local/etc/janus"]
+
+  web:
+    image: nginx:alpine
+    container_name: web
+    restart: unless-stopped
+    depends_on: [janus]
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+
+  streamer:
+    image: jrottenberg/ffmpeg:8.0-alpine320
+    container_name: streamer
+    restart: unless-stopped
+    depends_on: [janus]
+    volumes:
+      - ./video.mp4:/media/video.mp4:ro
+    command: [
+      "-re", "-stream_loop", "-1",
+      "-i", "/media/video.mp4",
+      "-c:v", "libx264", "-tune", "zerolatency", "-x264-params", "keyint=60:scenecut=0:repeat-headers=1",
+      "-an", "-f", "rtp", "rtp://janus:5004"
+    ]

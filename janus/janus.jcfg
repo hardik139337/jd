@@ -1,0 +1,4 @@
+# Limit WebRTC media ports (open these UDP ports on your firewall/NAT)
+media: {
+  rtp_port_range = "10000-10020"
+}

@@ -1,0 +1,11 @@
+# RTP mountpoint: receive H.264 on UDP/5004 and re-publish via WebRTC
+rtp_demo: {
+  type = "rtp"
+  id = 1
+  audio = false
+  video = true
+  videopt = 96
+  videocodec = "h264"
+  videofmtp = "packetization-mode=1;profile-level-id=42e01f"
+  videoport = 5004
+}
