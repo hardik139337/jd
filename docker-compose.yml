@@ -6,8 +6,8 @@ services:
     container_name: janus
     restart: unless-stopped
     ports:
-      - "8188:8188"                         
-      - "10000-10020:10000-10020/udp"       
+      - "8188:8188"
+      - "10000-10020:10000-10020/udp"
     volumes:
       - ./janus/janus.jcfg:/usr/local/etc/janus/janus.jcfg:ro
       - ./janus/janus.transport.websockets.jcfg:/usr/local/etc/janus/janus.transport.websockets.jcfg:ro
@@ -31,9 +31,21 @@ services:
     depends_on: [janus]
     volumes:
       - ./video.mp4:/media/video.mp4:ro
-    command: [
-      "-re", "-stream_loop", "-1",
-      "-i", "/media/video.mp4",
-      "-c:v", "libx264", "-tune", "zerolatency", "-x264-params", "keyint=60:scenecut=0:repeat-headers=1",
-      "-an", "-f", "rtp", "rtp://janus:5004"
-    ]
+    command:
+      [
+        "-re",
+        "-stream_loop",
+        "-1",
+        "-i",
+        "/media/video.mp4",
+        "-c:v",
+        "libx264",
+        "-tune",
+        "zerolatency",
+        "-x264-params",
+        "keyint=60:scenecut=0:repeat-headers=1",
+        "-an",
+        "-f",
+        "rtp",
+        "rtp://janus:5004",
+      ]

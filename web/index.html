@@ -1,124 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
+  <head>
+    <meta charset="utf-8" />
+    <title>WebRTC Stream</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      :root {
+        --bg: #f5f5f5;
+        --fg: #222;
+        --card: #fff;
+      }
 
-<head>
-  <meta charset="utf-8" />
-  <title>WebRTC Stream</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <style>
-    :root {
-      --bg: #f5f5f5;
-      --fg: #222;
-      --card: #fff;
-    }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+      }
 
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-    }
+      .container {
+        max-width: 900px;
+        margin: 32px auto;
+        background: var(--card);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
 
-    .container {
-      max-width: 900px;
-      margin: 32px auto;
-      background: var(--card);
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
-    }
+      h1 {
+        margin: 0 0 12px;
+        font-weight: 650;
+      }
 
-    h1 {
-      margin: 0 0 12px;
-      font-weight: 650;
-    }
+      .status {
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin: 8px 0 16px;
+        font-weight: 600;
+      }
 
-    .status {
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin: 8px 0 16px;
-      font-weight: 600;
-    }
+      .info {
+        background: #e8f3ff;
+        color: #0b5ed7;
+      }
 
-    .info {
-      background: #e8f3ff;
-      color: #0b5ed7;
-    }
+      .success {
+        background: #e6f4ea;
+        color: #0f5132;
+      }
 
-    .success {
-      background: #e6f4ea;
-      color: #0f5132;
-    }
+      .error {
+        background: #fde7e9;
+        color: #842029;
+      }
 
-    .error {
-      background: #fde7e9;
-      color: #842029;
-    }
+      .video-wrap {
+        background: #000;
+        border-radius: 8px;
+        overflow: hidden;
+      }
 
-    .video-wrap {
-      background: #000;
-      border-radius: 8px;
-      overflow: hidden;
-    }
+      video {
+        width: 100%;
+        display: block;
+        background: #000;
+      }
 
-    video {
-      width: 100%;
-      display: block;
-      background: #000;
-    }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
 
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #fff;
+      }
 
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-weight: 600;
-      cursor: pointer;
-      color: #fff;
-    }
+      .primary {
+        background: #0d6efd;
+      }
 
-    .primary {
-      background: #0d6efd;
-    }
+      .secondary {
+        background: #6c757d;
+      }
 
-    .secondary {
-      background: #6c757d;
-    }
+      .danger {
+        background: #dc3545;
+      }
 
-    .danger {
-      background: #dc3545;
-    }
+      .log {
+        font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 16px;
+        height: 220px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
 
-    .log {
-      font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
-      background: #f8f9fa;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 16px;
-      height: 220px;
-      overflow: auto;
-      white-space: pre-wrap;
-    }
-  </style>
-</head>
-
-<body>
-  <div class="container">
-    <h1>WebRTC Streaming Demo</h1>
-    <div class="video-wrap"><video id="video" autoplay playsinline muted></video></div>
-    <div class="controls">
-      <button id="startBtn" class="primary">Start</button>
-      <button id="stopBtn" class="danger" disabled>Stop</button>
-      <button id="restartBtn" class="secondary">Restart</button>
+  <body>
+    <div class="container">
+      <h1>WebRTC Streaming Demo</h1>
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+      </div>
+      <div class="controls"></div>
     </div>
-  </div>
-  <script src="./app.js"></script>
-</body>
-
+    <script src="./app.js"></script>
+  </body>
 </html>
